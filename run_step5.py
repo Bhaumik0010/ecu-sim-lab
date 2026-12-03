@@ -33,3 +33,7 @@ from attacks.spoofing import run_spoofing_demo
 
 print("\n--- Attack 2: Spoofing ---")
 run_spoofing_demo()
+from attacks.replay import run_replay_demo
+
+print("\n--- Attack 3: Replay ---")
+run_replay_demo()
