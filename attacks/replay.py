@@ -44,22 +44,22 @@ def run_replay_demo():
 
     attacker = ReplayAttacker()
 
-    # Force a real, strong brake event so there's something interesting to capture
     brake.braking_ticks = 10
     attacker.record(BRAKE_ID, duration=2)
 
     print(f"\nDashboard while braking was real: {dashboard.status_line()}")
 
-    # Let the real braking event end naturally
     time.sleep(2)
     print(f"Dashboard after braking ended:    {dashboard.status_line()}")
 
-    # Now replay the captured frames, even though the driver isn't braking anymore
+    # Stop the REAL brake ECU so only the attacker is on the bus now
+    brake.stop()
+    time.sleep(0.3)
+
     print()
     attacker.replay(BRAKE_ID)
     time.sleep(0.3)
     print(f"Dashboard after REPLAY attack:    {dashboard.status_line()}")
 
     attacker.shutdown()
-    brake.stop()
     dashboard.stop()
