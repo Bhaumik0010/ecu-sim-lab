@@ -41,3 +41,7 @@ from attacks.dos_flood import run_dos_demo
 
 print("\n--- Attack 4: DoS Flood ---")
 run_dos_demo()
+from attacks.fuzzing import run_fuzzing_demo
+
+print("\n--- Attack 5: Fuzzing ---")
+run_fuzzing_demo()
