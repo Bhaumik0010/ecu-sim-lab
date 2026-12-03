@@ -37,3 +37,7 @@ from attacks.replay import run_replay_demo
 
 print("\n--- Attack 3: Replay ---")
 run_replay_demo()
+from attacks.dos_flood import run_dos_demo
+
+print("\n--- Attack 4: DoS Flood ---")
+run_dos_demo()
