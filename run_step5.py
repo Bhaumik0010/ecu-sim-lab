@@ -29,3 +29,7 @@ run_attack()
 
 mechanic_thread.join()
 server.stop()
+from attacks.spoofing import run_spoofing_demo
+
+print("\n--- Attack 2: Spoofing ---")
+run_spoofing_demo()
